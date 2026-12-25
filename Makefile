@@ -5,6 +5,7 @@ PROJECT_ROOT=$(shell pwd)
 
 # Infrastructure
 
+# start postgres
 env-up:
 	@docker compose up -d postgres
 
@@ -14,8 +15,8 @@ env-down:
 env-cleanup:
 	@read -p "Удалить данные PostgreSQL? [y/N]: " confirm; \
 	if [ "$$confirm" = "y" ]; then \
-		docker compose down postgres && \
-		rm -rf ./out/postgres && \
+		docker compose down postgres socat && \
+    		rm -rf ./out/postgres && \
 		echo "Данные PostgreSQL успешно удалены"; \
 	else \
 		echo "Удаление отменено"; \
@@ -23,6 +24,7 @@ env-cleanup:
 
 # DB proxy
 
+# connect to postgres from localhost 
 socat-up:
 	@docker compose up -d socat
 
@@ -61,8 +63,9 @@ migrate-action:
 		-database postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable \
 		$(action)
 
-start:
-	@docker compose up -d postgres socat
-
-stop:
-	@docker compose down postgres socat
+# start application
+cue-run:
+	@export LOGGER_FOLDER=${PROJECT_ROOT}/out/logs && \
+	export POSTGRES_HOST=127.0.0.1 && \
+	go mod tidy && \
+	go run cmd/cue/main.go 
