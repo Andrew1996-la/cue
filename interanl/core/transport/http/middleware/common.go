@@ -82,6 +82,7 @@ func Trace() Middleware {
 			log.Debug(
 				">>> incoming HTTP request",
 				zap.Time("time", start.UTC()),
+				zap.String("http method", r.Method),
 			)
 
 			next.ServeHTTP(wrappedWriter, r)
@@ -89,9 +90,9 @@ func Trace() Middleware {
 			log.Debug(
 				"<<< done HTTP request",
 				zap.Duration("duration", time.Since(start)),
-				zap.String("method", r.Method),
-				zap.Int("status code", wrappedWriter.GetStatusCodeOrPanic()) ,
-			) 
+				zap.String("http method", r.Method),
+				zap.Int("status code", wrappedWriter.GetStatusCodeOrPanic()),
+			)
 		})
 	}
 }

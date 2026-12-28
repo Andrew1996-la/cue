@@ -12,8 +12,9 @@ type UserHTTPHandler struct {
 	userService UserService
 }
 
-type UserService interface{
-	CreateUser (ctx context.Context, user domain.User) (domain.User, error)
+type UserService interface {
+	CreateUser(ctx context.Context, user domain.User) (domain.User, error)
+	GetUsers(ctx context.Context, limit *int, offset *int) ([]domain.User, error)
 }
 
 func NewUserHTTPHandler(userService UserService) *UserHTTPHandler {
@@ -24,11 +25,17 @@ func NewUserHTTPHandler(userService UserService) *UserHTTPHandler {
 
 // метод для возвращения роутов фичи users для дальнейшей регистрации
 func (h *UserHTTPHandler) Routes() []core_http_server.Route {
-	return []core_http_server.Route {
+	return []core_http_server.Route{
 		{
-			Method: http.MethodPost,
-			Path: "/users",
+			Method:  http.MethodPost,
+			Path:    "/users",
 			Handler: h.CreateUser,
 		},
+		{
+			Method:  http.MethodGet,
+			Path:    "/users",
+			Handler: h.GetUsers,
+		},
+		
 	}
 }
