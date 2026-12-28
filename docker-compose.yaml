@@ -14,7 +14,7 @@ services:
 
   socat:
     image: alpine/socat:1.8.0.3
-    container_name: so cat
+    container_name: socat
     ports:
       - "127.0.0.1:5432:5432"
     command: TCP-LISTEN:5432,fork,reuseaddr tcp-connect:postgres:5432
