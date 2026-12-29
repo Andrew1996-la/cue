@@ -1,6 +1,8 @@
 package users_transport_http
 
-import "github.com/Andrew1996-la/cue/interanl/core/domain"
+import (
+	"github.com/Andrew1996-la/cue/interanl/core/domain"
+)
 
 type UserDTOResponse struct {
 	ID          int     `json:"id"`
